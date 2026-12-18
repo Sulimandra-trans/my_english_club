@@ -1,0 +1,162 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My English</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f8;--c:#fff;--t:#161a23;--m:#687083;--l:#e3e6ee;--a:#3b5bdb;--ok:#15803d;--no:#b91c1c}
+[data-t=dark]{--bg:#0f1218;--c:#181c25;--t:#eceff5;--m:#8f98aa;--l:#272d39;--a:#7d98ff;--ok:#4ade80;--no:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 Manrope,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--l);padding:10px 16px;display:flex;gap:14px;align-items:center}
+header b{font-weight:800}nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{padding:6px 12px;border-radius:99px;color:var(--m);text-decoration:none;font-size:14px;white-space:nowrap;font-weight:600}nav a.on{background:var(--c);color:var(--t);box-shadow:0 1px 4px #0001}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.02em}h2{font-size:20px;margin:1.4em 0 .5em}p{margin:.4em 0}small,.m{color:var(--m)}
+.cd,.hero,.bx{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 12px #0000000a}.hero{padding:28px}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--l);background:var(--c);color:var(--t);padding:9px 16px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 4px 0 0}
+button.p{background:var(--a);color:#fff;border-color:var(--a)}button.on{border-color:var(--a);color:var(--a)}button:disabled{opacity:.4}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--a)}
+.r{display:flex;justify-content:space-between;gap:8px;align-items:center}.en{font-size:19px}.pr{color:var(--m);font-size:14px}.tg{font-size:12px;border:1px solid var(--l);border-radius:99px;padding:1px 9px;color:var(--m)}
+.bar{height:8px;background:var(--l);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--a)}
+.ok{border-color:var(--ok)!important;color:var(--ok)}.no{border-color:var(--no)!important;color:var(--no)}input,select{font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--l);background:var(--c);color:var(--t);margin:4px 4px 0 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.bub{background:var(--bg);border-radius:14px;padding:10px 14px;margin:6px 0}
+#sp{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .7s}#sp.h{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#sp{transition:none}}
+</style></head><body>
+<div id=sp><div><small id=sg></small><h1 id=sn></h1></div></div>
+<header><b>My English</b><nav id=nv></nav></header><main id=main></main>
+<script src="ai-config.js"></script><script src="words.js"></script>
+<script>
+const $=q=>document.querySelector(q),M=$('#main'),sh=a=>[...a].sort(()=>Math.random()-.5);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D=()=>new Date().toISOString().slice(0,10),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+let S={n:'Nikita',th:'light',trip:'2027-02-17',lv:null,sk:{},done:[],kn:{},sr:{},days:[],gr:{},it:''};
+try{Object.assign(S,JSON.parse(localStorage.ets||'{}'))}catch(x){}
+const save=()=>localStorage.ets=JSON.stringify(S);if(!S.days.includes(D()))S.days.push(D());save();
+const th=()=>document.documentElement.dataset.t=S.th;th();
+const LV=['A0','A1','A2','B1+'],SK=['Базовые фразы','Порядок слов','Глаголы','Времена','Вопросы','Отрицания','Словарный запас','Понимание речи','Путешествия','Бытовое общение','Произношение','Разговорная практика'];
+const st=v=>!v?'Не начато':v<40?'Изучается':v<80?'Частично освоено':'Закреплено';
+const P=`Hello, my name is Nikita.|Привет, меня зовут Никита.|хэлоу, май нэйм из никита|A1|общение
+I'm from Russia.|Я из России.|айм фром раша|A1|общение
+Nice to meet you.|Приятно познакомиться.|найс ту мит ю|A1|общение
+I don't understand.|Я не понимаю.|ай доунт андэрстэнд|A1|общение
+Could you speak more slowly, please?|Говорите, пожалуйста, медленнее.|куд ю спик мор слоули плиз|A2|общение
+Can you repeat that, please?|Повторите, пожалуйста.|кэн ю рипит дэт плиз|A1|общение
+How much is this?|Сколько это стоит?|хау мач из дис|A1|покупки
+Can I pay by card?|Можно оплатить картой?|кэн ай пэй бай кард|A1|покупки
+I'd like a coffee, please.|Я бы хотел кофе, пожалуйста.|айд лайк э кофи плиз|A1|кафе
+No spicy, please.|Не острое, пожалуйста.|ноу спайси плиз|A1|кафе
+The bill, please.|Счёт, пожалуйста.|зэ бил плиз|A1|кафе
+Where is the bus station?|Где автовокзал?|уэр из зэ бас стэйшн|A1|транспорт
+Take me to this address, please.|Отвезите меня по этому адресу.|тэйк ми ту дис эдрэс плиз|A2|транспорт
+How long does it take?|Сколько это займёт времени?|хау лонг даз ит тэйк|A2|транспорт
+Here is my passport.|Вот мой паспорт.|хиэ из май паспорт|A1|аэропорт
+I'm here on holiday.|Я здесь в отпуске.|айм хиэ он холидэй|A2|аэропорт
+Where is the baggage claim?|Где выдача багажа?|уэр из зэ бэгидж клэйм|A2|аэропорт
+Which gate is it?|Какой это выход на посадку?|уич гэйт из ит|A1|аэропорт
+I have a reservation.|У меня есть бронь.|ай хэв э резэвэйшн|A2|отель
+What time is check-out?|Во сколько выезд?|уот тайм из чек-аут|A2|отель
+Can you help me?|Вы можете мне помочь?|кэн ю хэлп ми|A1|помощь
+I need a doctor.|Мне нужен врач.|ай нид э доктор|A1|помощь
+I lost my bag.|Я потерял сумку.|ай лост май бэг|A2|помощь
+Where is the pharmacy?|Где аптека?|уэр из зэ фамаси|A1|помощь
+Can I take photos here?|Здесь можно фотографировать?|кэн ай тэйк фоутоуз хиэ|A2|храм
+Can I get a discount?|Можно скидку?|кэн ай гэт э дискаунт|A2|покупки
+Where is the toilet?|Где туалет?|уэр из зэ тойлет|A1|отель
+Excuse me.|Извините.|икскьюз ми|A1|общение
+Does the tour include lunch?|Обед входит в экскурсию?|даз зэ туэ инклуд ланч|B1|экскурсия
+What do you recommend?|Что вы посоветуете?|уот ду ю рэкомэнд|A2|кафе
+It's a piece of cake.|Проще простого (буквально: кусок пирога).|итс э пис ов кэйк|B1|эмоции
+That makes sense.|Это логично, понятно.|дэт мэйкс сэнс|B1|общение
+I'm looking forward to it.|Жду с нетерпением.|айм лукин фовэд ту ит|B2|планы
+Let's call it a day.|На сегодня хватит.|лэтс кол ит э дэй|B2|работа`.split('\n').map(l=>{const a=l.split('|');return{en:a[0],ru:a[1],pr:a[2],lv:a[3],tp:a[4]}});
+const MS=[['Представиться',[0,1,2],'Привет, имя, откуда ты. После I всегда am: I am = I\'m.',['— Hi! I\'m Anna.','— Hello, my name is Nikita.','— Where are you from?','— I\'m from Russia.'],0],
+['Если не понял',[3,4,5],'Не стесняйтесь просить повторить: это нормально для всех.',['— It\'s two hundred baht.','— Sorry, I don\'t understand.','— Two hundred baht.','— Could you speak more slowly, please?'],7],
+['Кафе',[8,9,10],'I\'d like… — вежливый способ заказать (дословно «мне бы хотелось»).',['— Hi! What would you like?','— I\'d like a coffee, please.','— Anything else?','— No, thank you. The bill, please.'],9],
+['Цены и покупки',[6,7,25],'Can I…? — универсальный способ попросить разрешение.',['— How much is this?','— It\'s 300 baht.','— Can I get a discount?','— Okay, 250.'],6],
+['Такси и дорога',[11,12,13],'Please в конце делает просьбу вежливой.',['— Where to?','— Take me to this address, please.','— How long does it take?','— About twenty minutes.'],8],
+['Аэропорт',[14,15,17],'Короткие ответы лучше длинных: офицеру нужны факты.',['— Passport, please.','— Here is my passport.','— Why are you here?','— I\'m here on holiday.'],8],
+['Отель',[18,19,26],'Reservation — бронь. Check-out — выезд из отеля.',['— Good evening.','— I have a reservation.','— Check-out is at 12.','— Where is the toilet?'],9],
+['Просьба о помощи',[20,21,23],'Can you help me? работает везде и всегда.',['— Excuse me, can you help me?','— Sure. What\'s wrong?','— I need a doctor.','— The clinic is on the left.'],11]];
+const ORD={'Поездка в Таиланд':[1,0,2,3,4,5,6,7],'Базовый английский':[0,1,3,2,6,4,5,7],'Работа и учёба':[0,1,3,2,6,7,5,4]};
+const QS=`Как сказать «Привет»?|Hello|Thanks|Sorry|0|0|0
+«Thank you» значит…|Пожалуйста|Спасибо|Извините|1|0|0
+I ___ Nikita.|am|is|are|0|0|2
+«Where are you from?» Естественный ответ:|I'm from Russia.|I'm fine, thanks.|Yes, please.|0|0|9
+Какой порядок слов верный?|I like coffee.|Like I coffee.|Coffee like I.|0|0|1
+She ___ in a hotel.|work|works|working|1|1|2
+___ you speak English?|Do|Does|Are|0|1|4
+I ___ like spicy food.|don't|doesn't|not|0|1|5
+«Can I have the bill?» — это…|попросить счёт|заказать еду|спросить дорогу|0|1|8
+Yesterday I ___ to the market.|go|went|gone|1|1|3
+На «How much is it?» отвечают:|It's 200 baht.|It's in the hotel.|I'm 20.|0|1|6
+We ___ visit Chiang Mai next week.|are going to|did|have|0|2|3
+«Could you speak more slowly?» — это…|просьба|отказ|благодарность|0|2|7
+«I'm looking forward to it» значит…|Жду с нетерпением|Смотрю вперёд|Я это ищу|0|2|9
+If it rains, we ___ at the hotel.|will stay|stayed|would stay|0|3|3
+«I'd rather take a taxi» значит…|Я лучше возьму такси|Я богаче таксиста|Я рад такси|0|3|9`.split('\n').map(l=>{const a=l.split('|');return{q:a[0],o:a.slice(1,4),a:+a[4],g:+a[5],s:+a[6]}});
+const G=[['to be (am / is / are)','A1','В русском «я студент», в английском нужен глагол: I am a student.','I am · he/she/it is · we/you/they are',['I am from Russia. — Я из России.','She is a doctor. — Она врач.'],'Неверно: I from Russia. Верно: I am from Russia.','She ___ tired.|am|is|are|1'],
+['Порядок слов','A1','Порядок почти всегда один: кто → делает → что.','Подлежащее + глагол + дополнение',['I like tea. — Я люблю чай.','He drinks coffee. — Он пьёт кофе.'],'Неверно: Like I tea. Верно: I like tea.','Выберите верное|I like tea.|Tea like I.|Like tea I.|0'],
+['Present Simple','A1','Привычки и факты. К he/she/it добавляем -s.','I/you/we/they + глагол · he/she/it + глагол+s',['I work here. — Я работаю здесь.','He works here. — Он работает здесь.'],'Неверно: She work. Верно: She works.','He ___ coffee.|drink|drinks|drinking|1'],
+['Вопросы','A1','Вопрос начинается с do/does, потом кто, потом глагол без -s.','Do/Does + кто + глагол?',['Do you speak English? — Вы говорите по-английски?','Does he work here? — Он здесь работает?'],'Неверно: Does he works? Верно: Does he work?','___ she live here?|Do|Does|Is|1'],
+['Отрицания','A1','Не = don\'t/doesn\'t + глагол. Глагол без -s.','I don\'t + глагол · he doesn\'t + глагол',['I don\'t understand. — Я не понимаю.','She doesn\'t eat meat. — Она не ест мясо.'],'Неверно: He doesn\'t likes. Верно: He doesn\'t like.','They ___ speak Thai.|don\'t|doesn\'t|not|0'],
+['Артикли a / an / the','A2','a/an — один из многих, the — конкретный, уже известный.','a + согласный · an + гласный · the = тот самый',['I need a taxi. — Мне нужно такси.','The taxi is here. — Такси уже здесь.'],'Неверно: I need taxi. Верно: I need a taxi.','I have ___ umbrella.|a|an|the|1'],
+['Past Simple','A2','Прошлое: глагол + ed или особая форма (go — went).','глагол + ed · неправильные: go → went, see → saw',['I visited Bangkok. — Я был в Бангкоке.','We went to the beach. — Мы ходили на пляж.'],'Неверно: I goed. Верно: I went.','Yesterday we ___ pizza.|eat|ate|eaten|1'],
+['Будущее: going to','A2','Планы: be going to + глагол.','am/is/are + going to + глагол',['I\'m going to visit Phuket. — Я собираюсь на Пхукет.','It\'s going to rain. — Будет дождь.'],'Неверно: I going to go. Верно: I am going to go.','We ___ going to eat.|am|is|are|2']];
+const T=[['Кафе (официант)','Hi! What would you like?|I\'d like a coffee, please.|Coffee I want.|I am coffee.|0|I\'d like… — вежливый заказ.\nAnything else?|No, thank you.|No, I don\'t understand.|Yes, no.|0|No, thank you — вежливый отказ.\nThat\'s 120 baht.|Can I pay by card?|I\'m from Russia.|Where is toilet?|0|Про оплату спрашиваем: Can I…?'],
+['Отель (администратор)','Good evening. Do you have a reservation?|Yes, I have a reservation.|I\'m a hotel.|No, thanks.|0|Reservation — бронь.\nCan I see your passport?|Sure, here you are.|I\'m from Russia.|Yes, 120 baht.|0|Here you are — «вот, пожалуйста».\nBreakfast is from 7 to 10.|What time is check-out?|I like coffee.|Take me to this address.|0|Про выезд: What time is check-out?'],
+['Аэропорт (паспортный контроль)','Passport, please. Why are you here?|I\'m here on holiday.|I\'m a taxi.|Nice coffee.|0|Holiday — отпуск.\nHow long will you stay?|Two weeks.|Two weeks ago.|Yes, please.|0|Отвечаем коротко: срок.\nEnjoy your stay!|Thank you!|I don\'t understand.|Where is the toilet?|0|Просто поблагодарите.']].map(t=>[t[0],t[1].split('\n').map(l=>{const a=l.split('|');return{b:a[0],o:a.slice(1,4),a:+a[4],w:a[5]}})]);
+window.WORDS=window.WORDS||[];const WM={};WORDS.forEach(x=>WM[x[0]]=x);
+const cd=k=>k[0]=='p'?P[+k.slice(1)]:(x=>({en:x[0],ru:x[1],pr:x[2],lv:x[3]}))(WM[k.slice(1)]);
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(x){}};
+const INT=[0,1,3,7,14,30],due=()=>Object.keys(S.sr).filter(k=>S.sr[k].d<=D()),addSr=k=>{S.sr[k]={b:0,d:D()}};
+const grade=(k,ok)=>{const c=S.sr[k];if(!c)return;c.b=ok?Math.min(c.b+1,5):0;c.d=add(D(),ok?INT[c.b]:0)};
+const bump=(i,n)=>{S.sk[i]=Math.min(100,(S.sk[i]||0)+n)};
+const order=()=>ORD[S.it]||ORD['Поездка в Таиланд'],nextM=()=>order().find(i=>!S.done.includes(i));
+const weak=()=>SK.map((n,i)=>i).sort((a,b)=>(S.sk[a]||0)-(S.sk[b]||0)).slice(0,3);
+const bar=v=>`<div class=bar><i style="width:${v}%"></i></div>`;
+const hello=()=>{const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+$('#sg').textContent=hello();$('#sn').textContent=S.n;setTimeout(()=>$('#sp').classList.add('h'),3200);
+const NAV=[['home','Сегодня'],['map','Карта'],['missions','Миссии'],['phrases','Фразы'],['dict','Словарь'],['grammar','Грамматика'],['review','Повторение'],['tutor','Тьютор'],['me','Профиль']];
+const cardH=k=>{const c=cd(k);return `<div class=cd><div class=r><b class=en>${e(c.en)}</b><span class=tg>${c.lv}</span></div><div class=pr>${e(c.pr)}</div><div>${e(c.ru)}</div><button data-a=say data-k="${k}">Слушать</button><button class="${S.sr[k]?'on':''}" data-a=sr data-k="${k}">${S.sr[k]?'В повторении':'В повторение'}</button><button class="${S.kn[k]?'on':''}" data-a=kn data-k="${k}">Знаю</button></div>`};
+const V={};
+V.home=()=>{if(S.lv==null)return `<section class=hero><h1>Английский для поездки и жизни за границей</h1><p>Короткий тест покажет ваш уровень и конкретные пробелы. Дальше сайт сам подскажет, что делать сегодня.</p><button class=p data-a=start>Узнать свой уровень</button><p><small>16 вопросов, около 2 минут</small></p></section>`;
+const m=nextM(),d=due().length,tm=Object.values(S.sr).filter(x=>x.d==add(D(),1)).length,days=Math.ceil((new Date(S.trip)-new Date(D()))/864e5);
+return `<h1>Ваш уровень: ${LV[S.lv]}</h1><p class=m>${LVT[S.lv][2]}</p>
+<div class=cd><b>Слабые места сейчас</b><p>${weak().map(i=>SK[i]).join(' · ')}</p></div>
+<div class=cd><b>Миссия на сегодня</b>${m==null?'<p>Все миссии пройдены. Повторите фразы.</p>':`<p class=en>${MS[m][0]}</p><p class=m>≈10–15 минут, ${MS[m][1].length} фразы</p><a class="btn p" href="#m${m}">Начать миссию</a>`}${bar(S.done.length/MS.length*100)}<small>Пройдено миссий: ${S.done.length} из ${MS.length}</small></div>
+<div class=cd><b>Повторение</b><p>${d?`Сегодня нужно повторить ${d} фраз.`:'На сегодня повторять нечего.'}</p><p class=m>Завтра: ${tm}</p>${d?'<a class="btn p" href="#review">Повторить</a>':''}</div>${days>=0?`<p class=m>До поездки в Таиланд: ${days} дн.</p>`:''}`};
+const LVT=[['Вы знаете отдельные слова и простые приветствия.','Трудно собирать предложения и выбирать глагол to be. Начните с 10 базовых фраз.','Начальный уровень: всё впереди.'],['Вы понимаете простые фразы и можете представиться.','Не хватает вопросов (do/does) и окончания -s у he/she.','Вы на старте A1: хватит для простых ситуаций.'],['Вы справляетесь с бытовыми ситуациями и поездкой.','Нужно закрепить прошедшее и будущее время и расширить слова.','Вы на уровне A2: поездка вам по силам.'],['Вы уверенно читаете и понимаете живую речь.','Дальше: условные предложения, фразовые глаголы, аудирование.','Уровень B1 и выше.']];
+V.map=()=>`<h1>Карта навыков</h1>${SK.map((n,i)=>`<div class=cd><div class=r><b>${n}</b><span class=tg>${st(S.sk[i])}</span></div>${bar(S.sk[i]||0)}</div>`).join('')}<div class=bx><b>Что дальше</b><p>Учить сейчас: ${weak().slice(0,2).map(i=>SK[i]).join(', ')}.</p><p class=m>Пробелы: ${SK.filter((n,i)=>!S.sk[i]).join(', ')||'нет'}.</p>${nextM()!=null?`<a class="btn p" href="#m${nextM()}">Начать миссию</a>`:''}</div>`;
+V.missions=()=>`<h1>Миссии</h1>${order().map(i=>`<a class=cd style="display:block;color:inherit;text-decoration:none" href="#m${i}"><div class=r><b class=en>${MS[i][0]}</b><span class=tg>${S.done.includes(i)?'пройдена':'≈10 мин'}</span></div></a>`).join('')}`;
+let F={t:'',n:60};
+V.phrases=()=>`<h1>Живые фразы</h1><p class=m>Раздел English for Thailand: выберите ситуацию.</p>${['','общение','аэропорт','транспорт','отель','кафе','покупки','помощь','храм','экскурсия','планы','работа','эмоции'].map(t=>`<button class="${F.t==t?'on':''}" data-a=tp data-k="${t}">${t||'Все'}</button>`).join('')}${P.map((p,i)=>F.t&&p.tp!=F.t?'':cardH('p'+i)).join('')}`;
+let Q={q:'',l:'',f:'',n:60};
+V.dict=()=>`<h1>Словарь</h1><p class=m>${WORDS.length} слов</p><input id=sq placeholder="Поиск" value="${e(Q.q)}"><select id=sl><option value="">Все уровни${['A1','A2','B1','B2','C1'].map(l=>`<option ${Q.l==l?'selected':''}>${l}`).join('')}</select><select id=sf>${[['','Все'],['new','Новые'],['kn','Изученные'],['sr','На повторение']].map(o=>`<option value="${o[0]}" ${Q.f==o[0]?'selected':''}>${o[1]}`).join('')}</select><div id=lst></div>`;
+const lst=()=>{const x=WORDS.filter(w=>(!Q.q||w[0].includes(Q.q.toLowerCase())||w[1].includes(Q.q.toLowerCase()))&&(!Q.l||w[3]==Q.l)&&(Q.f==''||(Q.f=='kn'?S.kn['w'+w[0]]:Q.f=='sr'?S.sr['w'+w[0]]:!S.kn['w'+w[0]]))),el=$('#lst');if(el)el.innerHTML=x.slice(0,Q.n).map(w=>cardH('w'+w[0])).join('')+(x.length>Q.n?`<button data-a=more>Показать ещё (${x.length-Q.n})</button>`:x.length?'':'<p class=m>Ничего не найдено. Измените поиск или фильтр.</p>')};
+V.grammar=()=>`<h1>Грамматика</h1><p class=m>Темы открываются по мере прохождения миссий.</p>${G.map((g,i)=>i<2+S.done.length?`<a class=cd style="display:block;color:inherit;text-decoration:none" href="#g${i}"><div class=r><b class=en>${g[0]}</b><span class=tg>${S.gr[i]?'готово':g[1]}</span></div></a>`:`<div class=cd><div class=r><b class=m>${g[0]}</b><span class=tg>закрыто</span></div><small>Откроется после ещё ${i-1-S.done.length} миссий</small></div>`).join('')}`;
+V.review=()=>{const k=due()[0];if(!k)return `<h1>Повторение</h1><div class=cd><p>Сегодня всё повторено.</p><p class=m>Добавляйте фразы из разделов «Фразы» и «Словарь».</p></div>`;const c=cd(k);return `<h1>Повторение</h1><p class=m>Осталось: ${due().length}</p><div class=cd><p class=en>${e(c.ru)}</p><div id=ans></div><button class=p data-a=show data-k="${k}">Показать ответ</button></div>`};
+V.tutor=()=>`<h1>AI-тьютор (demo)</h1><p class=m>${window.AI_CONFIG&&AI_CONFIG.endpoint?'AI подключён.':'Demo-режим: готовые сценарии без AI. Короткие ответы, один вопрос за раз.'}</p>${T.map((t,i)=>`<button data-a=role data-i=${i}>${t[0]}</button>`).join('')}<div id=tt></div>`;
+V.me=()=>`<h1>Профиль</h1><div class=cd><p>Имя <input id=pn value="${e(S.n)}"></p><p>Дата поездки <input id=pt type=date value="${S.trip}"></p><button data-a=theme>Тема: ${S.th=='dark'?'тёмная':'светлая'}</button></div><div class=cd><p>Уровень: ${S.lv==null?'не определён':LV[S.lv]}</p><p>Изучено фраз: ${Object.keys(S.kn).length}</p><p>Миссий: ${S.done.length} из ${MS.length}</p><p>Дней занятий: ${S.days.length}</p><p>На повторение: ${due().length}</p><p>Грамматика: ${Object.keys(S.gr).length} из ${G.length}</p><p>Слабые навыки: ${weak().map(i=>SK[i]).join(', ')}</p><button data-a=reset>Сбросить прогресс</button></div>`;
+let DG,X;
+const dq=()=>{const q=QS[DG.i];DG.o=sh(q.o.map((t,j)=>[t,j==q.a]));M.innerHTML=`<small>Вопрос ${DG.i+1} из ${QS.length}</small>${bar(DG.i/QS.length*100)}<h1>${e(q.q)}</h1>${DG.o.map((o,j)=>`<button style="display:block;width:100%;text-align:left" data-a=dpick data-i=${j}>${e(o[0])}</button>`).join('')}`};
+const dfin=()=>{const L=[0,0,0,0],Tt=[0,0,0,0],sc={},sn={};QS.forEach((q,i)=>{Tt[q.g]++;L[q.g]+=DG.r[i];sn[q.s]=(sn[q.s]||0)+1;sc[q.s]=(sc[q.s]||0)+DG.r[i]});let lv=0;while(lv<3&&L[lv]/Tt[lv]>=.6)lv++;S.lv=lv;Object.keys(sn).forEach(i=>S.sk[i]=10+Math.round(sc[i]/sn[i]*50));save();
+const w=weak();M.innerHTML=`<h1>Ваш уровень: ${LV[lv]}</h1><div class=cd><b>Что получается</b><p>${LVT[lv][0]}</p><b>Что мешает</b><p>${LVT[lv][1]}</p><b>Сильные стороны</b><p>${SK.filter((n,i)=>S.sk[i]>=60).join(', ')||'Пока не видно, это нормально для старта.'}</p><b>Слабые стороны</b><p>${w.map(i=>SK[i]).join(', ')}</p></div><h2>Выберите интенсив</h2>${Object.keys(ORD).map(k=>`<button class=p data-a=intens data-k="${k}">${k}</button>`).join('')}`};
+const runEx=(list,end)=>{X={l:list,i:0,bad:0,end};ex()};
+const ex=()=>{const q=X.l[X.i];X.cur=[];X.a=0;if(!q)return X.end(X.bad);const h=`<small>Задание ${X.i+1} из ${X.l.length}</small>${bar(X.i/X.l.length*100)}<h2>${e(q.q)}</h2>`;
+M.innerHTML=h+(q.w?`<div class=bub id=bd>&nbsp;</div><div id=tl>${sh(q.w).map((w,j)=>`<button data-a=tile data-i=${j} data-k="${e(w)}">${e(w)}</button>`).join('')}</div><button data-a=undo>Стереть</button><button class=p data-a=chk>Проверить</button><div id=fb></div>`:`${sh(q.o.map((t,j)=>[t,j==q.a])).map(o=>`<button style="display:block;width:100%;text-align:left" data-a=xpick data-i=${o[1]?1:0}>${e(o[0])}</button>`).join('')}<div id=fb></div>`)};
+const fb=(ok,q)=>{if(!ok){X.bad++;if(q.k)addSr(q.k)}save();$('#fb').innerHTML=`<div class="bx ${ok?'ok':'no'}"><b>${ok?'Верно':'Неверно'}</b><p>Правильный ответ: ${e(q.w?q.w.join(' '):q.o[q.a])}</p><p>${e(q.why)}</p></div><button class=p data-a=nx>Дальше</button>`};
+const mkEx=i=>{const ps=MS[i][1],l=[];ps.forEach(k=>{const p=P[k];l.push({q:`Как сказать: «${p.ru}»?`,o:[p.en,...sh(P.filter(x=>x!=p)).slice(0,2).map(x=>x.en)],a:0,why:`Фраза: ${p.en} (${p.pr}).`,k:'p'+k})});ps.forEach(k=>{const p=P[k];l.push({q:`Составьте фразу: «${p.ru}»`,w:p.en.replace(/[.,?!]/g,'').split(' '),k:'p'+k,why:`Порядок слов: ${p.en}`})});return l};
+V.m=i=>{const m=MS[i];return `<h1>${m[0]}</h1><div class=bx><b>Цель</b><p>Уметь сказать это в реальной ситуации.</p><p class=m>${m[2]}</p></div>${m[1].map(k=>cardH('p'+k)).join('')}<div class=bx><b>Мини-диалог</b>${m[3].map(l=>`<div class=bub>${e(l)}</div>`).join('')}</div><button class=p data-a=exm data-i=${i}>К упражнениям</button>`};
+V.g=i=>{const g=G[i];return `<h1>${g[0]}</h1><span class=tg>${g[1]}</span><p>${g[2]}</p><div class=bx><b>Формула</b><p>${g[3]}</p></div><div class=bx><b>Примеры</b>${g[4].map(x=>`<p>${e(x)}</p>`).join('')}</div><div class=bx><b>Частая ошибка</b><p>${g[5]}</p></div><button class=p data-a=exg data-i=${i}>Проверить себя</button>`};
+const ACT={start(){DG={i:0,r:[]};dq()},dpick(k,j){DG.r.push(DG.o[j][1]?1:0);DG.i++;DG.i<QS.length?dq():dfin()},intens(k){S.it=k;save();location.hash='map'},
+xpick(k,v,b){if(X.a)return;X.a=1;b.classList.add(v?'ok':'no');fb(!!v,X.l[X.i])},tile(k,j,b){if(X.a)return;X.cur.push(k);b.disabled=true;$('#bd').textContent=X.cur.join(' ')},undo(){X.cur=[];document.querySelectorAll('#tl button').forEach(b=>b.disabled=false);$('#bd').innerHTML='&nbsp;'},
+chk(){if(X.a||!X.cur.length)return;X.a=1;const q=X.l[X.i];fb(X.cur.join(' ').toLowerCase()==q.w.join(' ').toLowerCase(),q)},nx(){X.i++;ex()},
+exm(k,i){runEx(mkEx(i),bad=>{if(!S.done.includes(i)){S.done.push(i);bump(MS[i][4],25)}MS[i][1].forEach(p=>{if(!S.sr['p'+p])S.sr['p'+p]={b:1,d:add(D(),1)}});save();const n=nextM();M.innerHTML=`<h1>Миссия пройдена</h1><div class=bx><p>Фраз: ${MS[i][1].length}. Ошибок: ${bad}.</p><p class=m>Ошибочные фразы вернутся в повторение сегодня, остальные завтра.</p></div>${n!=null?`<a class="btn p" href="#m${n}">Следующая миссия</a>`:''}<a class=btn href="#home">На главную</a>`})},
+exg(k,i){const a=G[i][6].split('|');runEx([{q:a[0],o:a.slice(1,4),a:+a[4],why:'Повторите формулу: '+G[i][3]}],b=>{S.gr[i]=1;save();location.hash='grammar';render()})},
+say(k){say(cd(k).en)},sr(k){S.sr[k]?delete S.sr[k]:addSr(k);save();rr()},kn(k){S.kn[k]?delete S.kn[k]:S.kn[k]=1;save();rr()},tp(k){F.t=k;render()},more(){Q.n+=60;lst()},
+show(k){const c=cd(k);$('#ans').innerHTML=`<p class=en>${e(c.en)}</p><p class=pr>${e(c.pr)}</p>`;say(c.en);M.querySelector('.p').outerHTML='<button class=p data-a=gr data-k="'+k+'" data-i=1>Знаю</button><button data-a=gr data-k="'+k+'" data-i=0>Не знаю</button>'},
+gr(k,i){grade(k,!!i);if(i)bump(6,1);save();render()},theme(){S.th=S.th=='dark'?'light':'dark';th();save();render()},reset(){if(confirm('Стереть весь прогресс?')){localStorage.removeItem('ets');location.hash='home';location.reload()}},
+role(k,i){TS={r:i,i:0};tt()},tpick(k,j){const s=T[TS.r][1][TS.i],o=TS.o[j];$('#tt').innerHTML+=`<div class="bx ${o[1]?'ok':'no'}"><b>${o[1]?'Хорошо':'Лучше так'}</b><p>${e(s.o[s.a])}</p><p>${e(s.w)}</p></div><button class=p data-a=tnx>Дальше</button>`},tnx(){TS.i++;TS.i<3?tt():($('#tt').innerHTML='<div class=bx><b>Сцена закончена</b><p>Попробуйте другую роль.</p></div>',bump(11,10),save())}};
+let TS;const tt=()=>{const s=T[TS.r][1][TS.i];TS.o=sh(s.o.map((t,j)=>[t,j==s.a]));$('#tt').innerHTML=`<div class=bub>${e(s.b)}</div>${TS.o.map((o,j)=>`<button style="display:block;width:100%;text-align:left" data-a=tpick data-i=${j}>${e(o[0])}</button>`).join('')}`};
+const rr=()=>{const y=scrollY;render();scrollTo(0,y)};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset.k,+b.dataset.i,b)});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id=='sq'){Q.q=t.value;Q.n=60;lst()}if(t.id=='pn'){S.n=t.value||'Nikita';save()}if(t.id=='pt'){S.trip=t.value;save()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id=='sl'){Q.l=t.value;Q.n=60;lst()}if(t.id=='sf'){Q.f=t.value;Q.n=60;lst()}});
+function render(){const h=location.hash.slice(1)||'home',m=h.match(/^([mg])(\d+)$/),v=m?m[1]:h;$('#nv').innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==h?'on':''}">${n[1]}</a>`).join('');M.innerHTML=(V[v]||V.home)(m?+m[2]:0);if(v=='dict')lst();scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script></body></html>
